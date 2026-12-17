@@ -1,4 +1,5 @@
 'use client';
+import type { ReactNode } from 'react';
 import { CareerStoryPanel } from './career-story-panel';
 import type { Act } from './game-contracts';
 import { isPostseasonPhase, postseasonTarget } from '@dugout/shared/postseason';
@@ -7,6 +8,9 @@ import { MatchWeatherStrip } from '../matches/match-weather-strip';
 import { useMatchWeather } from '../matches/use-match-weather';
 import {
   CalendarDays,
+  Trophy,
+  ListChecks,
+  MapPin,
   ChevronRight,
   ClipboardList,
   LoaderCircle,
@@ -41,7 +45,11 @@ export function Dashboard({
   onPlayer,
   replay,
   onReport,
+  challenge,
+  seriesPanel,
 }: {
+  challenge: boolean;
+  seriesPanel: ReactNode;
   g: GameState;
   act: Act;
   setView: (v: string) => void;
@@ -148,46 +156,42 @@ export function Dashboard({
   return (
     <div className="dashboard dashboard-command-center">
       <header className="dashboard-heading">
-        <div>
-          <p>
-            {club.name} · {season.label}
-          </p>
+        <div className="home-title">
           <h1>감독의 하루</h1>
-          <span>{season.detail || `${club.name} · ${g.manager} 감독`}</span>
+          <span className="season-caption">{season.label}</span>
         </div>
-        <div className="dashboard-date">
-          <CalendarDays size={17} />
-          <span>
+        <div className="home-calendar">
+          {challenge && (
+            <a href="#career-mode-control">
+              <Trophy size={14} />
+              도전 커리어
+            </a>
+          )}
+          <button onClick={() => setView('schedule')} aria-label={`${dateLabel(g)} 일정 보기`}>
+            <CalendarDays size={15} />
             {dateLabel(g)}
-            <small>
-              {g.year} · {season.label}
-            </small>
-          </span>
+            <ChevronRight size={14} />
+          </button>
         </div>
       </header>
       <PostseasonPanel g={g} compact />
-      <CareerStoryPanel g={g} act={act} busy={busy} onPlayer={onPlayer} onReport={onReport} />
       <div className="dashboard-command-grid">
         <div className="dashboard-main-column">
           <section className="dashboard-card next-game" aria-labelledby="next-game-title">
-            <header>
-              <h2 id="next-game-title">
-                {fixture ? '오늘의 경기' : nextPair ? '다가오는 경기' : '다음 일정'}
-              </h2>
-              <span className="dashboard-tag">{season.label}</span>
-            </header>
-            {weather && (
-              <MatchWeatherStrip
-                weather={weather.weather}
-                showCancellation={g.phase !== 'preseason' && !g.liveMatch}
-              />
-            )}
-            {nextPair ? (
-              <>
-                <p className="next-game-date">
-                  {dateLabel(g, nextDay)} · {getClub(nextPair[0]).city}
-                  {!fixture && ` · ${nextDay - g.day}일 후`}
-                </p>
+            <div className="fixture-scene">
+              <div className="fixture-caption">
+                <h2 id="next-game-title">
+                  {fixture ? '오늘의 경기' : nextPair ? '다가오는 경기' : '다음 일정'}
+                </h2>
+                {nextPair && (
+                  <span>
+                    <MapPin size={13} />
+                    {getClub(nextPair[0]).city} · {dateLabel(g, nextDay)}
+                    {!fixture && ` · ${nextDay - g.day}일 후`}
+                  </span>
+                )}
+              </div>
+              {nextPair ? (
                 <div className="next-game-clubs">
                   <div>
                     <Badge club={getClub(nextPair[1])} size="large" />
@@ -201,51 +205,55 @@ export function Dashboard({
                     <small>홈</small>
                   </div>
                 </div>
-                <div className="next-game-plan">
-                  <div>
-                    <span>예정 선발</span>
-                    {starter ? (
-                      <button onClick={() => onPlayer(starter)}>
-                        {starter.name}
-                        <ChevronRight size={13} />
-                      </button>
-                    ) : (
-                      <strong>미정</strong>
-                    )}
-                  </div>
-                  <div>
-                    <span>경기 전술</span>
-                    <strong>{tactics[g.tactic] || g.tactic}</strong>
-                  </div>
+              ) : (
+                <div className="dashboard-rest">
+                  <CalendarDays size={28} />
+                  <h3>
+                    {g.phase === 'finished'
+                      ? `${g.year} 시즌을 마쳤습니다`
+                      : playedToday
+                        ? '오늘 경기를 마쳤습니다'
+                        : '다음 경기를 준비하세요'}
+                  </h3>
+                  <p>
+                    {g.phase === 'finished'
+                      ? `${g.champion ? getClub(g.champion).name + ' 우승 · ' : ''}재계약을 확인하고 다음 시즌을 시작하세요.`
+                      : series
+                        ? `${getClub(series.a === g.club ? series.b : series.a).name} 상대 ${ownWins}승 ${oppWins}패 · ${seriesTarget}승 선취`
+                        : '다음 일정으로 진행하면 시즌이 이어집니다.'}
+                  </p>
                 </div>
-              </>
-            ) : (
-              <div className="dashboard-rest">
-                <CalendarDays size={28} />
-                <h3>
-                  {g.phase === 'finished'
-                    ? `${g.year} 시즌을 마쳤습니다`
-                    : playedToday
-                      ? '오늘 경기를 마쳤습니다'
-                      : '다음 경기를 준비하세요'}
-                </h3>
-                <p>
-                  {g.phase === 'finished'
-                    ? `${g.champion ? getClub(g.champion).name + ' 우승 · ' : ''}재계약을 확인하고 다음 시즌을 시작하세요.`
-                    : series
-                      ? `${getClub(series.a === g.club ? series.b : series.a).name} 상대 ${ownWins}승 ${oppWins}패 · ${seriesTarget}승 선취`
-                      : '다음 일정으로 진행하면 시즌이 이어집니다.'}
-                </p>
+              )}
+              {weather && (
+                <MatchWeatherStrip
+                  weather={weather.weather}
+                  showCancellation={g.phase !== 'preseason' && !g.liveMatch}
+                />
+              )}
+            </div>
+            {nextPair && (
+              <div className="next-game-plan">
+                <div>
+                  <span>예정 선발</span>
+                  {starter ? (
+                    <button onClick={() => onPlayer(starter)}>
+                      {starter.name}
+                      <ChevronRight size={13} />
+                    </button>
+                  ) : (
+                    <strong>미정</strong>
+                  )}
+                </div>
+                <div>
+                  <span>경기 전술</span>
+                  <strong>{tactics[g.tactic] || g.tactic}</strong>
+                </div>
               </div>
             )}
             <footer className="next-game-actions">
-              <button
-                className="button primary"
-                disabled={busy || !!g.liveMatch}
-                onClick={simulate}
-              >
+              <button className="button primary" disabled={busy} onClick={simulate}>
                 {busy ? <LoaderCircle size={16} className="spin" /> : <Play size={16} />}
-                {continueLabel}
+                {g.liveMatch ? '경기장으로' : continueLabel}
               </button>
               <button className="button secondary" onClick={() => setView('tactics')}>
                 <ClipboardList size={15} />
@@ -257,6 +265,69 @@ export function Dashboard({
               </button>
             </footer>
           </section>
+        </div>
+        <aside className="dashboard-decision-desk" aria-label="감독 업무와 구단 현황">
+          <section className="dashboard-card" aria-labelledby="dashboard-tasks">
+            <header>
+              <h2 id="dashboard-tasks">
+                <ListChecks size={18} aria-hidden="true" />
+                확인할 일
+              </h2>
+              <button className="dashboard-link" onClick={() => setView('inbox')}>
+                수신함 <ChevronRight size={14} />
+              </button>
+            </header>
+            {tasks.length ? (
+              <ul className="dashboard-task-list">
+                {tasks.map((item) => (
+                  <li key={item.label}>
+                    <button
+                      onClick={() => (item.reportId ? onReport(item.reportId) : setView(item.view))}
+                    >
+                      <span className={item.urgent ? 'task-dot urgent' : 'task-dot'} />
+                      <span>{item.label}</span>
+                      <b>
+                        {item.count}
+                        {item.unit}
+                      </b>
+                      <ChevronRight size={14} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="dashboard-empty">지금은 처리할 일이 없습니다.</p>
+            )}
+          </section>
+          <section className="dashboard-stats" aria-label="구단 현황">
+            <button onClick={() => setView('world')}>
+              <span>시즌 현황</span>
+              <strong>{standing.value}</strong>
+              <small>{standing.sub}</small>
+            </button>
+            <button onClick={() => setView('finance')}>
+              <span>운영 예산</span>
+              <strong>{money(g.budget)}</strong>
+              <small>{g.budget < 0 ? '예산 적자 · 재정 확인' : '계약과 구단 운영에 사용'}</small>
+            </button>
+            <button onClick={() => setView('squad')}>
+              <span>선수단 컨디션</span>
+              <strong>
+                {condition}
+                <small>%</small>
+              </strong>
+              <small>
+                {tired.length
+                  ? `휴식이 필요한 선수 ${tired.length}명`
+                  : '모든 선수가 경기를 준비하고 있습니다'}
+              </small>
+            </button>
+          </section>
+        </aside>
+      </div>
+      <div className="dashboard-command-grid dashboard-club-grid">
+        <div className="dashboard-main-column">
+          {seriesPanel}
           <section className="dashboard-card" aria-labelledby="dashboard-results">
             <header>
               <h2 id="dashboard-results">최근 경기</h2>
@@ -337,58 +408,7 @@ export function Dashboard({
             </button>
           </section>
         </div>
-        <aside className="dashboard-decision-desk" aria-label="감독 업무와 구단 현황">
-          <section className="dashboard-card" aria-labelledby="dashboard-tasks">
-            <header>
-              <h2 id="dashboard-tasks">확인할 일</h2>
-              <span className="dashboard-count">{tasks.length}</span>
-            </header>
-            {tasks.length ? (
-              <ul className="dashboard-task-list">
-                {tasks.map((item) => (
-                  <li key={item.label}>
-                    <button
-                      onClick={() => (item.reportId ? onReport(item.reportId) : setView(item.view))}
-                    >
-                      <span className={item.urgent ? 'task-dot urgent' : 'task-dot'} />
-                      <span>{item.label}</span>
-                      <b>
-                        {item.count}
-                        {item.unit}
-                      </b>
-                      <ChevronRight size={14} />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="dashboard-empty">지금은 처리할 일이 없습니다.</p>
-            )}
-          </section>
-          <section className="dashboard-stats" aria-label="구단 현황">
-            <button onClick={() => setView('world')}>
-              <span>시즌 현황</span>
-              <strong>{standing.value}</strong>
-              <small>{standing.sub}</small>
-            </button>
-            <button onClick={() => setView('finance')}>
-              <span>운영 예산</span>
-              <strong>{money(g.budget)}</strong>
-              <small>{g.budget < 0 ? '예산 적자 · 재정 확인' : '계약과 구단 운영에 사용'}</small>
-            </button>
-            <button onClick={() => setView('squad')}>
-              <span>선수단 컨디션</span>
-              <strong>
-                {condition}
-                <small>%</small>
-              </strong>
-              <small>
-                {tired.length
-                  ? `휴식이 필요한 선수 ${tired.length}명`
-                  : '모든 선수가 경기를 준비하고 있습니다'}
-              </small>
-            </button>
-          </section>
+        <aside className="dashboard-decision-desk" aria-label="리그 현황">
           <section className="dashboard-card" aria-labelledby="dashboard-league">
             <header>
               <h2 id="dashboard-league">
@@ -427,6 +447,7 @@ export function Dashboard({
           </section>
         </aside>
       </div>
+      <CareerStoryPanel g={g} act={act} busy={busy} onPlayer={onPlayer} onReport={onReport} />
     </div>
   );
 }

@@ -1,6 +1,8 @@
 'use client';
 import {
   Activity,
+  ArrowLeftRight,
+  Dumbbell,
   ArrowUpRight,
   ClipboardList,
   Globe2,
@@ -17,6 +19,7 @@ import {
 } from 'lucide-react';
 
 export const nav = [
+  { id: 'trade', label: '트레이드', icon: ArrowLeftRight },
   ...[
     { id: 'manager-contract', label: '감독 계약' },
     { id: 'manager-history', label: '감독 경력' },
@@ -24,7 +27,6 @@ export const nav = [
     { id: 'job-offers', label: '면접 · 계약 제안' },
     { id: 'vision', label: '구단 비전' },
     { id: 'medical', label: '의무 센터' },
-    { id: 'trade', label: '트레이드' },
     { id: 'draft', label: '신인 드래프트' },
   ].map((n) => ({ ...n, icon: ClipboardList })),
   { id: 'records', label: '통산 기록 · 은퇴 선수', icon: ClipboardList },
@@ -39,7 +41,7 @@ export const nav = [
   { id: 'squad', label: '선수단', icon: Users },
   { id: 'reserves', label: '1군 · 2군 관리', icon: GraduationCap },
   { id: 'registrations', label: '등록 · 말소', icon: ClipboardList },
-  { id: 'training', label: '훈련', icon: GraduationCap },
+  { id: 'training', label: '훈련', icon: Dumbbell },
   { id: 'tactics', label: '전술 · 타순', icon: ClipboardList },
   { id: 'schedule', label: '일정 · 결과', icon: CalendarDays },
   { id: 'world', label: '리그 · 세계', icon: Globe2 },

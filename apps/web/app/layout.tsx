@@ -41,6 +41,7 @@ import '../styles/trade-negotiation.css';
 import '../styles/player-remodel.css';
 import '../styles/club-legacy.css';
 import '../styles/match-weather.css';
+import '../styles/manager-home.css';
 import { DialogViewport } from '../src/features/career/dialog-viewport';
 
 export const metadata: Metadata = {

@@ -136,7 +136,9 @@ export function GameScreen({
               ? 'player'
               : nav.some((n) => n.id === initialView)
                 ? initialView!
-                : 'inbox';
+                : initialReportId
+                  ? 'inbox'
+                  : 'home';
   const setView = (id: string) =>
     router.push(id === 'match' ? '/match' : '/?view=' + encodeURIComponent(id));
   const setPlayer = (p: Player) =>
@@ -373,7 +375,7 @@ export function GameScreen({
               await refreshCatalog();
               setSetup(false);
               if (unemployed) openReport(result.news.find((n) => n.kind === 'manager')?.id);
-              else openReport(result.news.find((n) => n.kind === 'club')?.id);
+              else setView('home');
               toast.success(
                 unemployed
                   ? '무직 감독으로 시작했습니다. 첫 구단에 지원해 보세요.'
@@ -674,7 +676,7 @@ export function GameScreen({
             </>
           )}
 
-          {['home', 'matchday'].includes(view) && !awayFromClub && (
+          {view === 'matchday' && !awayFromClub && (
             <SeriesDelegationPanel g={g} busy={busy} control={seriesControl} />
           )}
           {view === 'home' && isUnemployed(g) && (
@@ -685,19 +687,12 @@ export function GameScreen({
               continueLabel={step!.label}
             />
           )}
-          {view === 'home' && (
-            <ChallengeCareer
-              g={g}
-              act={act}
-              busy={busy}
-              onStarted={async () => {
-                await refreshCatalog();
-                setView('home');
-              }}
-            />
-          )}
           {view === 'home' && !isUnemployed(g) && (
             <Dashboard
+              challenge={currentCareerSlot() === 'challenge'}
+              seriesPanel={
+                !awayFromClub && <SeriesDelegationPanel g={g} busy={busy} control={seriesControl} />
+              }
               act={act}
               g={g}
               setView={setView}
@@ -708,6 +703,19 @@ export function GameScreen({
               replay={openReplay}
               onReport={openReport}
             />
+          )}
+          {view === 'home' && (
+            <div className="career-mode-control" id="career-mode-control">
+              <ChallengeCareer
+                g={g}
+                act={act}
+                busy={busy}
+                onStarted={async () => {
+                  await refreshCatalog();
+                  setView('home');
+                }}
+              />
+            </div>
           )}
           {view === 'inbox' && (
             <InboxPanel

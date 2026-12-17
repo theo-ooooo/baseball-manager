@@ -211,3 +211,46 @@ test('At-bat presentation reveals the outcome only after the visual play settles
   assert.doesNotMatch(render(false), /홈런/);
   assert.match(render(true), /홈런/);
 });
+
+test('Dashboard prioritizes the next game and pending decisions before delegation and stories', async () => {
+  const { Dashboard } = await vite.ssrLoadModule('/apps/web/src/features/career/dashboard.tsx');
+  const { WorldProvider } = await vite.ssrLoadModule(
+    '/apps/web/src/features/career/world-context.tsx',
+  );
+  const { buildSeedWorld } = await vite.ssrLoadModule('/apps/api/seed/world.ts');
+  const { createGameEngine } = await vite.ssrLoadModule('/apps/api/src/domain/game-engine.ts');
+  const { presentState, presentWorld } = await vite.ssrLoadModule(
+    '/apps/api/src/services/presentation.ts',
+  );
+  const world = buildSeedWorld();
+  const raw = createGameEngine(world).newGame('kbo-lotte', 'Dashboard', 'short', 12);
+  const render = (challenge) =>
+    renderToStaticMarkup(
+      React.createElement(
+        WorldProvider,
+        { world: presentWorld(world, raw.rules.revealPotential) },
+        React.createElement(Dashboard, {
+          g: presentState(raw),
+          busy: false,
+          challenge,
+          continueLabel: '경기 준비',
+          seriesPanel: React.createElement('p', null, '위임 영역'),
+        }),
+      ),
+    );
+  const html = render(true);
+  assert.match(html, /href="#career-mode-control"/);
+  assert.doesNotMatch(render(false), /href="#career-mode-control"/);
+  const order = [
+    'id="next-game-title"',
+    'id="dashboard-tasks"',
+    '위임 영역',
+    'aria-label="구단의 이야기"',
+  ];
+  let last = -1;
+  for (const label of order) {
+    const current = html.indexOf(label);
+    assert.ok(current > last, label);
+    last = current;
+  }
+});

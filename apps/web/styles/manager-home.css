@@ -1,0 +1,557 @@
+/* The club desk uses the same destination names on wide and narrow screens. */
+.workspace[data-view='home'] .workspace-body {
+  max-width: 1550px;
+  margin-inline: auto;
+  padding-top: 18px;
+}
+.workspace:not(.match-workspace) > .topbar {
+  background: var(--surface-1);
+}
+.workspace-navigation {
+  background: var(--surface-1);
+  gap: 24px;
+}
+.workspace-navigation nav a {
+  font-weight: 600;
+}
+.workspace-navigation nav a[aria-current] {
+  font-weight: 750;
+}
+.app-sidebar [data-slot='sidebar-content'] {
+  gap: 4px;
+}
+.app-sidebar .sidebar-section {
+  padding: 0;
+}
+.app-sidebar [data-slot='sidebar-group'] {
+  padding: 0 9px;
+}
+.app-sidebar [data-slot='sidebar-menu'] {
+  gap: 2px;
+}
+.app-sidebar .brand {
+  padding-block: 0 6px;
+}
+.app-sidebar .sidebar-club {
+  margin-bottom: 6px;
+}
+.app-sidebar .sidebar-section h2 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  padding: 9px 16px 6px;
+  margin: 0;
+  color: #97acb4;
+}
+.app-sidebar .nav-button {
+  height: 37px;
+  min-height: 34px;
+  border-radius: 7px;
+  font-weight: 500;
+}
+.app-sidebar .nav-button[data-active='true'] {
+  font-weight: 750;
+}
+.app-sidebar .sidebar-club {
+  padding: 10px;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--club) 19%, var(--nav-bg-2)),
+    var(--nav-bg-2)
+  );
+}
+.app-sidebar [data-slot='sidebar-footer'] {
+  gap: 3px;
+  padding-block: 8px 12px;
+}
+.app-sidebar .manager {
+  padding-top: 10px;
+}
+.app-sidebar .new-career {
+  padding-block: 6px;
+}
+
+.dashboard.dashboard-command-center {
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.dashboard-command-center .dashboard-heading {
+  gap: 10px;
+  padding: 0;
+  border: none;
+}
+.home-title,
+.home-calendar,
+.home-calendar :is(button, a),
+.fixture-caption,
+.fixture-caption span,
+#dashboard-tasks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.home-title {
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+.dashboard-command-center .home-title h1 {
+  font-size: 25px;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.dashboard-command-center .dashboard-heading .home-title .season-caption {
+  display: inline-block;
+  font-weight: 650;
+  font-size: 12px;
+  color: var(--brand);
+  border-left: 1px solid var(--line-strong);
+  padding-left: 12px;
+  line-height: 1.1;
+}
+.home-calendar {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.home-calendar button,
+.home-calendar a {
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  font-weight: 650;
+  color: var(--text-2);
+  border-radius: 6px;
+}
+.home-calendar a {
+  color: #805519;
+  background: #fff4d9;
+  border: 1px solid #ebd6aa;
+}
+.home-calendar a:hover,
+.home-calendar button:hover {
+  background: var(--surface-1);
+}
+.dashboard-command-center .dashboard-command-grid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  gap: 18px;
+}
+.dashboard-command-center .dashboard-main-column,
+.dashboard-command-center .dashboard-decision-desk {
+  gap: 16px;
+}
+.dashboard-command-center :is(.dashboard-card, .dashboard-stats) {
+  border-radius: 13px;
+  box-shadow: 0 2px 5px #122a3805;
+}
+.dashboard-command-center .dashboard-card > header {
+  background: var(--surface-1);
+  padding: 16px 18px;
+}
+.dashboard-command-center .dashboard-card h2 {
+  font-size: 16px;
+  font-weight: 750;
+}
+.dashboard-command-center .dashboard-link {
+  color: var(--brand);
+  font-weight: 650;
+}
+.dashboard-command-center .next-game {
+  border: none;
+  box-shadow:
+    0 1px 4px #16283118,
+    0 0 0 1px #1028310d;
+}
+.fixture-scene {
+  background:
+    linear-gradient(180deg, #031828cc, transparent 43%, #001e2d42 65%, #051b2fe8),
+    linear-gradient(90deg, #02172382, transparent 46%, transparent 54%, #02172382),
+    url('/images/home-ballpark.webp') center/cover;
+  color: #fff;
+}
+.fixture-caption {
+  padding: 18px 22px 0;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fixture-caption h2 {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+.fixture-caption h2::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #bcf16b;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #bcf16b24;
+}
+.fixture-caption span {
+  font-size: 12px;
+  font-weight: 550;
+  color: #f3f6fa;
+  text-align: right;
+  gap: 4px;
+}
+.dashboard-command-center .fixture-scene .next-game-clubs {
+  padding: 29px 9% 22px;
+  gap: 12px;
+  text-shadow:
+    0 2px 5px #00111c,
+    0 1px 14px #00111c;
+}
+.fixture-scene .next-game-clubs > div {
+  gap: 5px;
+}
+.dashboard-command-center .fixture-scene .club-badge {
+  height: 76px;
+  width: 76px;
+  border-radius: 50%;
+  box-shadow:
+    0 4px 30px #0006,
+    0 0 0 4px #ffffff30;
+}
+.fixture-scene .club-badge.with-logo {
+  background: #fff;
+  padding: 6px;
+}
+.fixture-scene .next-game-clubs strong {
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.55px;
+  margin-top: 6px;
+  word-break: keep-all;
+  line-height: 1.3;
+  color: white;
+}
+.fixture-scene .next-game-clubs small {
+  font-size: 12px;
+  color: #f5fafc;
+  font-weight: 650;
+}
+.fixture-scene .next-game-clubs > span {
+  font:
+    bold italic 27px/1 Arial,
+    sans-serif;
+  letter-spacing: -1px;
+  color: white;
+}
+.fixture-scene .dashboard-rest :is(h3, p, svg) {
+  color: white;
+  text-shadow: 0 1px 5px #000;
+}
+.fixture-scene .dashboard-rest {
+  background: #05182952;
+}
+.fixture-scene .match-weather-strip {
+  background: #061b29aa;
+  border: 0;
+  border-top: 1px solid #ffffff24;
+  color: #e4eef2;
+  padding: 11px 21px;
+}
+.fixture-scene .match-weather-strip small {
+  color: #b6cbd4;
+}
+.fixture-scene .match-weather-strip b {
+  color: #ffca7a;
+}
+.fixture-scene .match-weather-strip span:first-child svg {
+  color: #cfef80;
+}
+.dashboard-command-center .next-game-plan {
+  padding: 16px 20px;
+  background: white;
+  gap: 10px 18px;
+  border-top: 0;
+}
+.dashboard-command-center .next-game-plan > div {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dashboard-command-center .next-game-plan > div + div {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+.dashboard-command-center .next-game-plan :is(button, strong) {
+  font-size: 14px;
+}
+.dashboard-command-center .next-game-actions {
+  padding: 14px 20px;
+}
+.dashboard-command-center .next-game-actions button {
+  border-radius: 8px;
+  font-weight: 700;
+}
+.dashboard-command-center .next-game-actions .dashboard-link {
+  margin-left: auto;
+}
+.dashboard-command-center .next-game-actions .primary {
+  min-width: 35%;
+}
+#dashboard-tasks svg,
+.dashboard-task-list button > svg {
+  color: var(--brand);
+}
+.dashboard-command-center .dashboard-task-list button {
+  font-size: 13px;
+  padding: 15px 18px;
+  gap: 11px;
+}
+.dashboard-command-center .dashboard-task-list b {
+  font-size: 13px;
+  color: var(--brand);
+}
+.dashboard-command-center .task-dot {
+  width: 7px;
+  height: 7px;
+  background: #439774;
+}
+.dashboard-command-center .task-dot.urgent {
+  background: #e57833;
+}
+.dashboard-command-center .dashboard-stats {
+  overflow: hidden;
+}
+.dashboard-command-center .dashboard-stats button {
+  padding: 13px 18px;
+  gap: 3px 10px;
+}
+.dashboard-command-center .dashboard-stats button > span {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text-2);
+}
+.dashboard-command-center .dashboard-stats button > strong {
+  font-size: 19px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.dashboard-command-center .dashboard-stats button:hover {
+  background: var(--surface-2);
+}
+.dashboard-command-center .dashboard-shortcuts > button + button {
+  border-left: 1px solid var(--line);
+  border-top: 0;
+}
+.dashboard-command-center .series-delegation-panel {
+  margin: 0;
+}
+.dashboard-command-center .dashboard-standings .own {
+  background: var(--brand-soft);
+}
+.dashboard-command-center .career-story-desk {
+  margin: 0;
+}
+.career-mode-control {
+  margin: 18px 0;
+  scroll-margin-top: 90px;
+}
+.dashboard-command-center :is(button, a):focus-visible,
+.home-calendar a:focus-visible {
+  outline: 2px solid #128062;
+  outline-offset: -3px;
+}
+@media (min-width: 768px) and (max-height: 900px) {
+  .app-sidebar .nav-button {
+    height: 34px;
+  }
+  .app-sidebar [data-slot='sidebar-menu'] {
+    gap: 1px;
+  }
+  .app-sidebar .sidebar-section h2 {
+    padding-block: 6px 4px;
+  }
+  .app-sidebar [data-slot='sidebar-header'] {
+    padding-top: 10px;
+  }
+  .app-sidebar .brand {
+    padding-bottom: 3px;
+  }
+  .app-sidebar .sidebar-club {
+    margin: 0;
+    padding: 6px 9px;
+  }
+  .app-sidebar [data-slot='sidebar-footer'] {
+    gap: 1px;
+    padding-block: 5px 6px;
+  }
+  .app-sidebar .new-career {
+    padding-block: 4px;
+  }
+}
+@media (max-width: 1050px) {
+  .dashboard-command-center .dashboard-command-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(268px, 0.82fr);
+    gap: 12px;
+  }
+  .dashboard-command-center .fixture-scene .next-game-clubs {
+    padding-inline: 10px;
+    gap: 4px;
+    grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+  }
+  .dashboard-command-center .next-game-plan > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .dashboard-command-center .next-game-actions {
+    padding: 12px;
+    gap: 7px;
+  }
+  .dashboard-command-center .next-game-actions .button {
+    min-width: 0;
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 960px) {
+  .dashboard-command-center .dashboard-command-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .dashboard-command-center .dashboard-main-column,
+  .dashboard-command-center .dashboard-decision-desk {
+    gap: 14px;
+  }
+  .dashboard-command-center .dashboard-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0;
+  }
+  .dashboard-command-center .dashboard-stats button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    padding: 15px 12px;
+    border: 0;
+  }
+  .dashboard-command-center .dashboard-stats button + button {
+    border-left: 1px solid var(--line);
+  }
+  .dashboard-command-center .dashboard-stats button > small {
+    display: none;
+  }
+  .dashboard-command-center .dashboard-stats button > span {
+    font-size: 11px;
+  }
+  .dashboard-command-center .dashboard-stats button > strong {
+    font-size: 17px;
+    letter-spacing: -0.6px;
+  }
+  .dashboard-command-center .dashboard-stats button > strong > small {
+    font-size: 11px;
+    margin-left: 2px;
+  }
+  .dashboard-command-center .next-game-plan {
+    padding: 12px 16px;
+  }
+  .dashboard-command-center .next-game-plan :is(button, strong) {
+    font-size: 13px;
+  }
+  .dashboard-command-center .next-game-actions .dashboard-link {
+    padding: 8px;
+  }
+}
+@media (max-width: 767px) {
+  .app-sidebar .nav-button {
+    height: 44px;
+  }
+  .workspace[data-view='home'] .workspace-body {
+    padding: 12px;
+  }
+  .dashboard.dashboard-command-center {
+    gap: 12px;
+  }
+  .dashboard-command-center .dashboard-heading {
+    min-height: 40px;
+    gap: 5px;
+  }
+  .dashboard-command-center .home-title h1 {
+    font-size: 21px;
+    white-space: nowrap;
+  }
+  .home-title {
+    gap: 5px;
+  }
+  .dashboard-command-center .dashboard-heading .home-title .season-caption {
+    font-size: 11px;
+    border: 0;
+    padding: 0;
+  }
+  .home-calendar {
+    gap: 0;
+    font-size: 11px;
+  }
+  .home-calendar button,
+  .home-calendar a {
+    padding: 0 6px;
+    gap: 3px;
+  }
+  .home-calendar button svg:first-child {
+    display: none;
+  }
+  .fixture-caption {
+    padding: 14px 15px 0;
+  }
+  .fixture-caption span {
+    font-size: 11px;
+  }
+  .dashboard-command-center .fixture-scene .next-game-clubs {
+    padding: 21px 5px 15px;
+  }
+  .dashboard-command-center .fixture-scene .club-badge {
+    width: 57px;
+    height: 57px;
+  }
+  .fixture-scene .next-game-clubs > span {
+    font-size: 18px;
+  }
+  .fixture-scene .next-game-clubs strong {
+    font-size: 16px;
+  }
+  .fixture-scene .match-weather-strip {
+    padding: 10px 13px;
+    font-size: 11px;
+    gap: 6px 10px;
+  }
+  .fixture-scene .match-weather-strip small {
+    display: none;
+  }
+  .dashboard-command-center .next-game-actions {
+    flex-wrap: wrap;
+  }
+  .dashboard-command-center .next-game-actions .button {
+    width: auto;
+    flex: 1;
+  }
+  .dashboard-command-center .next-game-actions .dashboard-link {
+    width: auto;
+    min-width: fit-content;
+  }
+  .dashboard-command-center .dashboard-shortcuts > button + button {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .mobile-game-nav {
+    padding-inline: 9px;
+  }
+  .mobile-game-nav > button {
+    min-height: 50px;
+    font-weight: 550;
+    gap: 3px;
+  }
+  .mobile-game-nav > button[aria-current] {
+    color: var(--brand);
+    background: var(--brand-soft);
+  }
+  .mobile-progress button {
+    border-radius: 8px;
+  }
+}

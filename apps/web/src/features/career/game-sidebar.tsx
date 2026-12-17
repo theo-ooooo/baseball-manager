@@ -41,14 +41,15 @@ export function AppSidebar({
         { label: '야구 세계', ids: ['world', 'records'] },
       ]
     : [
-        { label: '더그아웃', ids: ['home', 'inbox', 'squad', 'matchday', 'schedule'] },
-        { label: '구단과 리그', ids: ['scouting', 'agents', 'world', 'staff', 'vision'] },
+        { label: '감독실', ids: ['home', 'inbox', 'schedule'] },
+        { label: '경기와 선수단', ids: ['matchday', 'squad', 'tactics', 'training'] },
+        { label: '구단과 리그', ids: ['scouting', 'trade', 'agents', 'world', 'staff', 'vision'] },
       ];
   const children: Record<string, string[]> = {
     home: ['manager', 'manager-contract', 'manager-history', 'job-offers', 'media'],
-    squad: ['reserves', 'registrations', 'training', 'tactics', 'medical', 'dynamics'],
-    scouting: ['market', 'trade', 'draft', 'agents'],
-    world: ['records', 'club'],
+    squad: ['reserves', 'registrations', 'medical', 'dynamics'],
+    scouting: ['market', 'draft'],
+    world: unemployed ? ['club'] : ['records', 'club'],
     staff: ['jobs', 'job-security'],
     vision: ['finance'],
   };
@@ -109,9 +110,7 @@ export function AppSidebar({
                       <SidebarMenuItem key={id}>
                         <SidebarMenuButton
                           className="nav-button"
-                          isActive={
-                            view === id || (id !== 'scouting' && !!children[id]?.includes(view))
-                          }
+                          isActive={view === id || !!children[id]?.includes(view)}
                           onClick={() => {
                             onView(id);
                             setOpenMobile(false);

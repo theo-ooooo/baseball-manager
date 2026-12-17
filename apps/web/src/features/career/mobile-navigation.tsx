@@ -25,7 +25,7 @@ export function MobileNavigation({
   const { setOpenMobile } = useSidebar();
   const ids = unemployed
     ? ['home', 'inbox', 'jobs', 'world']
-    : ['home', 'inbox', 'squad', 'scouting'];
+    : ['home', 'inbox', 'squad', 'schedule'];
   return (
     <nav className="mobile-game-nav" aria-label="모바일 바로가기">
       <div className="mobile-progress">
@@ -51,7 +51,15 @@ export function MobileNavigation({
             onClick={() => onView(id)}
           >
             <item.icon size={20} />
-            <span>{id === 'jobs' ? '채용' : id === 'world' ? '리그' : item.label}</span>
+            <span>
+              {id === 'jobs'
+                ? '채용'
+                : id === 'world'
+                  ? '리그'
+                  : id === 'schedule'
+                    ? '일정'
+                    : item.label}
+            </span>
             {id === 'inbox' && unread > 0 && (
               <b aria-label={`읽지 않은 메일 ${unread}개`}>{Math.min(99, unread)}</b>
             )}
